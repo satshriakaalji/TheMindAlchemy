@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mind Alchemy — Dr. Noopur Shrivastava</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --g1:#B8965A;
+  --g2:#D4B078;
+  --g3:#E8CE9C;
+  --g4:#F4E8CC;
+  --g5:#FAF4E8;
+  --ink:#100E09;
+  --ink2:#2A2418;
+  --ink3:#5A5040;
+  --ink4:#9A9080;
+  --cream:#FDFAF3;
+  --white:#FFFFFF;
+  --dark:#0C0A06;
+  --dark2:#161410;
+  --dark3:#221E16;
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;cursor:none;}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--g1);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(184,150,90,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.18s ease;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 5rem;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(13,11,7,0.0);
+  backdrop-filter:blur(0px);
+  transition:all 0.6s ease;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(13,11,7,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(184,150,90,0.12);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;
+}
+.nav-logo span{color:var(--g2);}
+.nav-center{display:flex;gap:3rem;list-style:none;}
+.nav-center a{
+  font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);text-decoration:none;
+  transition:color 0.3s;font-weight:300;
+}
+.nav-center a:hover{color:var(--g2);}
+.nav-cta{
+  font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--g2);border:1px solid rgba(184,150,90,0.4);
+  padding:0.55rem 1.5rem;text-decoration:none;
+  transition:all 0.4s;font-weight:300;
+}
+.nav-cta:hover{background:var(--g1);color:var(--dark);border-color:var(--g1);}
+
+/* HERO */
+.hero{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(184,150,90,0.08) 0%, transparent 60%),
+    linear-gradient(175deg, var(--dark) 0%, var(--dark2) 40%, #1A1208 100%);
+}
+
+/* Ornamental background circles */
+.hero-bg::before{
+  content:'';position:absolute;
+  width:700px;height:700px;
+  border:1px solid rgba(184,150,90,0.06);
+  border-radius:50%;
+  top:50%;left:60%;
+  transform:translate(-50%,-50%);
+}
+.hero-bg::after{
+  content:'';position:absolute;
+  width:500px;height:500px;
+  border:1px solid rgba(184,150,90,0.08);
+  border-radius:50%;
+  top:50%;left:60%;
+  transform:translate(-50%,-50%);
+}
+
+.hero-portrait{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:55%;
+  overflow:hidden;
+}
+.hero-portrait-inner{
+  width:100%;height:100%;
+  background:
+    linear-gradient(175deg,#2a2010 0%,#3a2e1a 25%,#4a3c22 50%,#5a4a2e 75%,#6a5838 100%);
+  position:relative;
+}
+/* Portrait suggestion */
+.portrait-figure{
+  position:absolute;
+  bottom:0;left:50%;
+  transform:translateX(-50%);
+  width:70%;height:92%;
+  background:linear-gradient(170deg,#3a3020 0%,#5a4830 40%,#7a6448 75%,#9a8060 100%);
+  border-radius:44% 44% 0 0;
+}
+.portrait-head{
+  position:absolute;
+  bottom:48%;left:50%;
+  transform:translateX(-50%);
+  width:28%;height:26%;
+  background:linear-gradient(150deg,#c8a870 0%,#a88848 50%,#886030 100%);
+  border-radius:50%;
+}
+.portrait-neck{
+  position:absolute;
+  bottom:42%;left:50%;
+  transform:translateX(-50%);
+  width:12%;height:8%;
+  background:linear-gradient(180deg,#b89860 0%,#987840 100%);
+}
+
+.hero-portrait::before{
+  content:'';position:absolute;
+  inset:0;z-index:1;
+  background:
+    linear-gradient(to right, var(--dark) 0%, rgba(12,10,6,0.5) 35%, transparent 55%),
+    linear-gradient(to top, var(--dark) 0%, transparent 40%);
+}
+
+.hero-portrait-label{
+  position:absolute;
+  bottom:3.5rem;right:3rem;
+  z-index:2;text-align:right;
+}
+.hero-portrait-label h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;
+  color:var(--white);letter-spacing:0.05em;
+  margin-bottom:0.3rem;
+}
+.hero-portrait-label p{
+  font-size:0.62rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--g3);
+  font-weight:300;
+}
+
+.hero-content{
+  position:relative;z-index:10;
+  padding:0 5rem 7rem;
+  max-width:700px;
+}
+
+.hero-pre{
+  font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--g2);font-weight:300;
+  margin-bottom:2rem;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.hero-pre::before{content:'';width:40px;height:1px;background:var(--g1);}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,7vw,7.5rem);
+  font-weight:300;line-height:0.95;
+  color:var(--white);
+  margin-bottom:2.5rem;
+  letter-spacing:-0.01em;
+}
+.hero-title em{
+  font-style:italic;
+  color:var(--g2);
+  display:block;
+}
+.hero-title .thin{font-weight:200;opacity:0.7;}
+
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:3.5rem;
+  line-height:1.7;
+  max-width:420px;
+  border-left:1px solid rgba(184,150,90,0.3);
+  padding-left:1.5rem;
+}
+
+.hero-actions{display:flex;gap:1.5rem;align-items:center;}
+
+.btn-gold{
+  background:var(--g1);color:var(--dark);
+  padding:1rem 2.8rem;
+  font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;
+  text-decoration:none;font-weight:400;
+  transition:all 0.4s;
+  display:inline-block;
+  position:relative;overflow:hidden;
+}
+.btn-gold::before{
+  content:'';position:absolute;inset:0;
+  background:var(--g2);
+  transform:translateX(-100%);
+  transition:transform 0.4s ease;
+}
+.btn-gold:hover::before{transform:translateX(0);}
+.btn-gold span{position:relative;z-index:1;}
+
+.btn-ghost{
+  color:rgba(255,255,255,0.6);
+  font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;
+  text-decoration:none;font-weight:300;
+  display:flex;align-items:center;gap:0.75rem;
+  transition:color 0.3s;
+}
+.btn-ghost::after{content:'↓';font-size:1.1rem;transition:transform 0.3s;}
+.btn-ghost:hover{color:var(--g2);}
+.btn-ghost:hover::after{transform:translateY(4px);}
+
+/* Hero scroll indicator */
+.scroll-hint{
+  position:absolute;right:3rem;bottom:3rem;
+  z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:rgba(255,255,255,0.25);font-size:0.55rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,rgba(184,150,90,0.6),transparent);
+  animation:scrollline 2s ease infinite;
+}
+@keyframes scrollline{
+  0%{transform:scaleY(0);transform-origin:top;}
+  50%{transform:scaleY(1);transform-origin:top;}
+  51%{transform:scaleY(1);transform-origin:bottom;}
+  100%{transform:scaleY(0);transform-origin:bottom;}
+}
+
+/* GOLD LINE DIVIDER */
+.gold-rule{
+  height:1px;
+  background:linear-gradient(to right, transparent, var(--g1) 20%, var(--g2) 50%, var(--g1) 80%, transparent);
+  margin:0;
+}
+
+/* MARQUEE */
+.marquee{
+  background:var(--dark);
+  padding:1.1rem 0;overflow:hidden;
+  border-top:1px solid rgba(184,150,90,0.1);
+  border-bottom:1px solid rgba(184,150,90,0.1);
+}
+.marquee-track{
+  display:inline-flex;
+  animation:marquee 30s linear infinite;
+  white-space:nowrap;
+}
+.marquee-item{
+  font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);padding:0 2.5rem;font-weight:300;
+}
+.marquee-gem{color:var(--g1);font-size:0.5rem;padding:0;}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* INTRO STRIP */
+.intro{
+  background:var(--dark3);
+  padding:5rem;
+  display:grid;grid-template-columns:1fr 2px 1fr 2px 1fr;
+  gap:4rem;align-items:center;
+}
+.intro-divider{background:rgba(184,150,90,0.15);height:80px;align-self:center;}
+.intro-stat{text-align:center;}
+.intro-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-weight:300;
+  color:var(--g2);line-height:1;
+  margin-bottom:0.4rem;
+}
+.intro-stat-num sup{font-size:1.5rem;vertical-align:super;}
+.intro-stat-label{
+  font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);font-weight:300;
+}
+
+/* ABOUT */
+.about{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:90vh;
+}
+.about-visual{
+  position:relative;overflow:hidden;
+  background:var(--dark2);
+}
+.about-img-wrap{
+  width:100%;height:100%;min-height:640px;
+  background:
+    linear-gradient(160deg, #2c2416 0%, #3c3020 30%, #4c3e2c 55%, #6a5438 80%, #8a7050 100%);
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.about-portrait-fig{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:75%;height:94%;
+  background:linear-gradient(168deg,#3a2e1c 0%,#5a4830 40%,#7a6444 70%,#9a8060 100%);
+  border-radius:42% 42% 0 0;
+}
+.about-portrait-head{
+  position:absolute;bottom:52%;left:50%;transform:translateX(-50%);
+  width:30%;height:27%;
+  background:linear-gradient(148deg,#c8a870 0%,#a88848 60%,#906030 100%);
+  border-radius:50%;
+}
+.about-visual-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 60%,var(--cream) 100%);
+}
+.about-corner-ornament{
+  position:absolute;top:3rem;left:3rem;
+  width:60px;height:60px;
+  border-top:1px solid var(--g1);
+  border-left:1px solid var(--g1);
+  opacity:0.6;
+}
+.about-corner-ornament2{
+  position:absolute;bottom:3rem;right:3rem;
+  width:60px;height:60px;
+  border-bottom:1px solid var(--g1);
+  border-right:1px solid var(--g1);
+  opacity:0.6;
+}
+.about-badge{
+  position:absolute;bottom:4rem;left:0;
+  background:var(--g1);color:var(--dark);
+  padding:1.5rem 2rem;
+  max-width:220px;z-index:2;
+}
+.about-badge p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.85rem;font-style:italic;
+  line-height:1.6;font-weight:400;
+}
+.about-badge::before{
+  content:'';display:block;
+  width:20px;height:1px;
+  background:var(--dark);
+  margin-bottom:0.75rem;
+}
+
+.about-content{
+  padding:7rem 5rem 7rem 7rem;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--cream);
+}
+.eyebrow{
+  font-size:0.58rem;letter-spacing:0.38em;text-transform:uppercase;
+  color:var(--g1);font-weight:300;
+  margin-bottom:1.75rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.eyebrow::before{content:'';width:30px;height:1px;background:var(--g1);}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,4vw,3.8rem);
+  font-weight:300;line-height:1.1;
+  color:var(--ink);margin-bottom:2.5rem;
+  letter-spacing:-0.01em;
+}
+.section-title em{font-style:italic;color:var(--g1);}
+.body-text{
+  font-size:0.88rem;line-height:2;
+  color:var(--ink3);margin-bottom:1.5rem;
+  font-weight:300;
+}
+.creds{
+  margin-top:2.5rem;
+  border-top:1px solid rgba(184,150,90,0.15);
+  padding-top:2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+.cred{
+  display:flex;flex-direction:column;gap:0.2rem;
+}
+.cred-label{
+  font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--g1);font-weight:300;
+}
+.cred-value{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;color:var(--ink2);font-weight:400;line-height:1.4;
+}
+
+/* PHILOSOPHY / DARK SECTION */
+.philosophy{
+  background:var(--dark);
+  position:relative;overflow:hidden;
+  padding:0;
+}
+.philosophy-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:80vh;
+}
+.philosophy-visual{
+  position:relative;overflow:hidden;
+}
+.philosophy-img{
+  width:100%;height:100%;min-height:600px;
+  background:linear-gradient(155deg,#181410 0%,#2a2218 30%,#3a3020 60%,#4a3e2c 100%);
+  position:relative;
+}
+.philosophy-portrait-fig{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:80%;height:96%;
+  background:linear-gradient(172deg,#282014 0%,#403420 45%,#604a30 75%,#805f40 100%);
+  border-radius:40% 40% 0 0;
+}
+.philosophy-portrait-head{
+  position:absolute;bottom:50%;left:50%;transform:translateX(-50%);
+  width:32%;height:28%;
+  background:linear-gradient(145deg,#c0a070 0%,#a08050 55%,#886030 100%);
+  border-radius:50%;
+}
+.philosophy-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 50%,var(--dark) 100%);
+}
+/* Floating quote on image */
+.philosophy-float-quote{
+  position:absolute;top:3rem;left:3rem;z-index:2;
+  font-family:'Cormorant Garamond',serif;
+  font-size:8rem;color:rgba(184,150,90,0.1);
+  line-height:1;font-style:italic;
+}
+
+.philosophy-content{
+  padding:7rem 6rem 7rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.philosophy-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);
+  font-weight:300;line-height:1.2;
+  color:var(--white);margin-bottom:2.5rem;
+}
+.philosophy-title em{color:var(--g2);font-style:italic;}
+.philosophy-quote-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,0.5);
+  line-height:1.8;
+  border-left:2px solid var(--g1);
+  padding-left:1.75rem;
+  margin-bottom:3rem;
+}
+.pillars-list{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid rgba(184,150,90,0.12);
+}
+.pillar-row{
+  display:flex;align-items:center;gap:2rem;
+  padding:1.5rem 2rem;
+  border-bottom:1px solid rgba(184,150,90,0.08);
+  transition:background 0.3s;
+}
+.pillar-row:last-child{border-bottom:none;}
+.pillar-row:hover{background:rgba(184,150,90,0.04);}
+.pillar-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;
+  color:rgba(184,150,90,0.25);
+  min-width:2.5rem;line-height:1;
+}
+.pillar-info{}
+.pillar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;color:var(--white);
+  font-weight:400;letter-spacing:0.05em;
+  margin-bottom:0.2rem;
+}
+.pillar-desc{
+  font-size:0.72rem;line-height:1.7;
+  color:rgba(255,255,255,0.35);font-weight:300;
+}
+
+/* SERVICES */
+.services{
+  padding:8rem 5rem;
+  background:var(--ink);
+  position:relative;
+}
+.services::before{
+  content:'Services';
+  position:absolute;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18rem;font-weight:300;
+  color:rgba(255,255,255,0.015);
+  top:2rem;right:-2rem;
+  font-style:italic;
+  letter-spacing:-0.05em;
+  pointer-events:none;line-height:1;
+}
+.services-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:5rem;
+}
+.services-header-right{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;
+  color:rgba(255,255,255,0.3);
+  max-width:260px;text-align:right;line-height:1.6;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(184,150,90,0.08);
+}
+.service-card{
+  background:var(--ink);
+  padding:3rem 2.5rem;
+  position:relative;overflow:hidden;
+  transition:background 0.5s;
+}
+.service-card::after{
+  content:'';position:absolute;
+  left:0;top:0;bottom:0;width:0;
+  background:rgba(184,150,90,0.06);
+  transition:width 0.5s ease;
+}
+.service-card:hover::after{width:100%;}
+.service-card:hover .service-num{opacity:0.15;}
+.svc-num{
+  position:absolute;top:2.5rem;right:2rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;font-weight:300;
+  color:rgba(184,150,90,0.06);
+  line-height:1;
+  transition:all 0.5s;
+}
+.svc-line{
+  width:24px;height:1px;background:var(--g1);
+  margin-bottom:2rem;
+  transition:width 0.4s;
+}
+.service-card:hover .svc-line{width:48px;}
+.svc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:400;
+  color:var(--white);margin-bottom:1rem;
+  letter-spacing:0.02em;
+}
+.svc-desc{
+  font-size:0.75rem;line-height:1.9;
+  color:rgba(255,255,255,0.35);font-weight:300;
+}
+
+/* JOURNEY */
+.journey{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--g5);
+}
+.journey-content{
+  padding:8rem 5rem 8rem 6rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.journey-questions{
+  margin:2.5rem 0 3rem;
+  display:flex;flex-direction:column;gap:1.25rem;
+}
+.journey-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-style:italic;font-weight:300;
+  color:var(--ink3);line-height:1.5;
+  padding-left:1.5rem;
+  border-left:1px solid rgba(184,150,90,0.3);
+  transition:border-color 0.3s;
+}
+.journey-q:hover{border-color:var(--g1);}
+.journey-visual{
+  position:relative;overflow:hidden;
+}
+.journey-img{
+  width:100%;height:100%;min-height:640px;
+  background:linear-gradient(160deg,#c0d0b8 0%,#90b088 30%,#608060 60%,#405040 100%);
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.journey-portrait-fig{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:72%;height:92%;
+  background:linear-gradient(168deg,#a0bc98 0%,#789068 40%,#587048 75%,#3a5030 100%);
+  border-radius:43% 43% 0 0;
+}
+.journey-portrait-head{
+  position:absolute;bottom:48%;left:50%;transform:translateX(-50%);
+  width:30%;height:26%;
+  background:linear-gradient(148deg,#c8a870 0%,#a88848 55%,#907030 100%);
+  border-radius:50%;
+}
+.journey-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,var(--g5) 0%,transparent 40%);
+}
+
+/* TESTIMONIALS */
+.testimonials{
+  padding:8rem 5rem;
+  background:var(--white);
+  position:relative;
+}
+.testi-header{
+  text-align:center;
+  max-width:480px;margin:0 auto 5rem;
+}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border:1px solid rgba(184,150,90,0.12);
+}
+.testi-card{
+  padding:3rem 2.5rem;
+  border-right:1px solid rgba(184,150,90,0.12);
+  position:relative;
+}
+.testi-card:last-child{border-right:none;}
+.testi-card::before{
+  content:'"';
+  position:absolute;top:2rem;right:2rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;font-style:italic;
+  color:rgba(184,150,90,0.1);line-height:1;
+}
+.testi-stars{
+  display:flex;gap:3px;margin-bottom:1.5rem;
+}
+.star{
+  width:10px;height:10px;
+  background:var(--g1);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.testi-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.02rem;font-style:italic;font-weight:300;
+  line-height:1.9;color:var(--ink2);margin-bottom:2.5rem;
+}
+.testi-author{display:flex;align-items:center;gap:1rem;}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(184,150,90,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.72rem;font-weight:400;
+  color:var(--g1);background:var(--g5);
+  font-family:'Cormorant Garamond',serif;
+}
+.testi-name{
+  font-size:0.75rem;font-weight:400;
+  color:var(--ink);letter-spacing:0.08em;
+  margin-bottom:0.15rem;
+}
+.testi-role{font-size:0.65rem;color:var(--ink4);font-weight:300;}
+
+/* CTA */
+.cta{
+  background:var(--dark);
+  min-height:90vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 25% 50%, rgba(184,150,90,0.05) 0%, transparent 65%);
+  pointer-events:none;
+}
+.cta-content{
+  padding:8rem 5rem 8rem 6rem;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(184,150,90,0.08);
+}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,5vw,5.5rem);
+  font-weight:300;line-height:0.95;
+  color:var(--white);margin-bottom:2.5rem;
+}
+.cta-title em{color:var(--g2);font-style:italic;display:block;}
+.cta-text{
+  font-size:0.82rem;line-height:2;
+  color:rgba(255,255,255,0.4);font-weight:300;
+  margin-bottom:3.5rem;max-width:400px;
+}
+.cta-promise{
+  display:flex;flex-direction:column;gap:1rem;
+  margin-bottom:4rem;
+}
+.promise-item{
+  display:flex;align-items:center;gap:1rem;
+  font-size:0.72rem;letter-spacing:0.12em;
+  color:rgba(255,255,255,0.5);font-weight:300;
+}
+.promise-dot{
+  width:4px;height:4px;background:var(--g1);
+  border-radius:50%;flex-shrink:0;
+}
+
+.cta-form-side{
+  padding:8rem 6rem 8rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;
+  color:var(--white);margin-bottom:0.5rem;
+  font-style:italic;
+}
+.form-sub{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);font-weight:300;
+  margin-bottom:3rem;
+}
+.form-field{
+  margin-bottom:1.25rem;
+}
+.form-field input,
+.form-field select{
+  width:100%;
+  background:rgba(255,255,255,0.03);
+  border:none;border-bottom:1px solid rgba(184,150,90,0.2);
+  padding:0.85rem 0;
+  font-family:'Jost',sans-serif;
+  font-size:0.82rem;font-weight:300;
+  color:var(--white);outline:none;
+  transition:border-color 0.3s;
+  appearance:none;
+}
+.form-field input::placeholder{
+  color:rgba(255,255,255,0.25);font-size:0.75rem;letter-spacing:0.08em;
+}
+.form-field input:focus,
+.form-field select:focus{border-bottom-color:var(--g1);}
+.form-field select option{background:var(--dark);color:var(--white);}
+.form-submit-wrap{margin-top:2.5rem;}
+.form-submit{
+  background:transparent;border:1px solid rgba(184,150,90,0.4);
+  padding:1rem 3rem;
+  font-family:'Jost',sans-serif;
+  font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--g2);cursor:pointer;font-weight:300;
+  transition:all 0.4s;
+  width:100%;
+}
+.form-submit:hover{background:var(--g1);color:var(--dark);border-color:var(--g1);}
+.form-note{
+  font-size:0.58rem;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.18);font-weight:300;
+  text-align:center;margin-top:1.25rem;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  border-top:1px solid rgba(184,150,90,0.08);
+  padding:3.5rem 5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:2rem;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;
+}
+.footer-logo span{color:var(--g1);}
+.footer-links{display:flex;gap:3rem;list-style:none;}
+.footer-links a{
+  font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);text-decoration:none;
+  transition:color 0.3s;font-weight:300;
+}
+.footer-links a:hover{color:var(--g2);}
+.footer-copy{
+  font-size:0.58rem;letter-spacing:0.12em;
+  color:rgba(255,255,255,0.15);font-weight:300;
+}
+
+/* ANIMATIONS */
+.reveal{
+  opacity:0;transform:translateY(32px);
+  transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+.reveal-delay-5{transition-delay:0.5s;}
+
+/* Subtle gold grain overlay */
+body::after{
+  content:'';position:fixed;inset:0;
+  pointer-events:none;z-index:999;
+  opacity:0.018;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+@media(max-width:960px){
+  nav{padding:0 2rem;}
+  .nav-center{display:none;}
+  .hero-content{padding:0 2.5rem 5rem;}
+  .hero-title{font-size:3.5rem;}
+  .hero-portrait{width:100%;position:relative;}
+  .hero{flex-direction:column;height:auto;min-height:100vh;}
+  .about,.philosophy-inner,.journey,.cta{grid-template-columns:1fr;}
+  .services-grid,.testi-grid,.creds{grid-template-columns:1fr;}
+  .about-content,.philosophy-content,.journey-content,.cta-content,.cta-form-side{padding:4rem 2.5rem;}
+  .services,.testimonials{padding:5rem 2.5rem;}
+  .intro{padding:3rem 2.5rem;grid-template-columns:1fr;gap:2rem;}
+  .intro-divider{display:none;}
+  footer{padding:3rem 2.5rem;flex-direction:column;align-items:flex-start;gap:1.5rem;}
+  .services::before{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">The Mind <span>Alchemy</span></a>
+  <ul class="nav-center">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#voices">Voices</a></li>
+  </ul>
+  <a href="#connect" class="nav-cta">Book Session</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+
+  <div class="hero-portrait">
+    <div class="hero-portrait-inner">
+      <div class="portrait-figure"></div>
+      <div class="portrait-neck"></div>
+      <div class="portrait-head"></div>
+    </div>
+    <div class="hero-portrait-label">
+      <h3>Dr. Noopur Shrivastava</h3>
+      <p>BDS &nbsp;·&nbsp; MDS &nbsp;·&nbsp; PhD Scholar &nbsp;·&nbsp; Certified Life Coach</p>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-pre reveal">The Mind Alchemy — Conscious Transformation</p>
+    <h1 class="hero-title reveal reveal-delay-1">
+      <span class="thin">I help you</span><br>
+      <em>Understand</em><br>
+      Your Mind
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Real transformation doesn't come from motivation — it comes from awareness, regulation, and conscious change.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#connect" class="btn-gold"><span>Begin Your Journey</span></a>
+      <a href="#about" class="btn-ghost">Meet Dr. Noopur</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Subconscious Mind</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Neuroscience</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Emotional Regulation</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Meditation</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Manifestation</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Self-Belief</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Conscious Change</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Mind Alchemy</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Subconscious Mind</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Neuroscience</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Emotional Regulation</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Meditation</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Manifestation</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Self-Belief</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Conscious Change</span><span class="marquee-gem">◆</span>
+    <span class="marquee-item">Mind Alchemy</span><span class="marquee-gem">◆</span>
+  </div>
+</div>
+
+<!-- INTRO STATS -->
+<div class="intro">
+  <div class="intro-stat reveal">
+    <div class="intro-stat-num">500<sup>+</sup></div>
+    <div class="intro-stat-label">Coaching Sessions</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat reveal reveal-delay-2">
+    <div class="intro-stat-num">300<sup>+</sup></div>
+    <div class="intro-stat-label">Lives Transformed</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat reveal reveal-delay-3">
+    <div class="intro-stat-num">5<sup>+</sup></div>
+    <div class="intro-stat-label">Years of Practice</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-img-wrap">
+      <div class="about-portrait-fig"></div>
+      <div class="about-portrait-head"></div>
+    </div>
+    <div class="about-corner-ornament"></div>
+    <div class="about-corner-ornament2"></div>
+    <div class="about-visual-overlay"></div>
+    <div class="about-badge">
+      <p>Deeply curious about the power of the human mind</p>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="eyebrow reveal">About Dr. Noopur</p>
+    <h2 class="section-title reveal reveal-delay-1">Where <em>Science</em><br>Meets the Soul</h2>
+    <p class="body-text reveal reveal-delay-2">
+      I'm Dr. Noopur Shrivastava — a Dental Surgeon, Oral Medicine specialist, PhD Scholar, and Certified Life Coach. But beyond all qualifications, I am someone who has always been deeply curious about the extraordinary power of the human mind.
+    </p>
+    <p class="body-text reveal reveal-delay-3">
+      My academic journey led me to a profound realization: people are not lacking ability — they are simply not trained to use their mind effectively. This truth became the foundation of The Mind Alchemy.
+    </p>
+    <div class="creds reveal reveal-delay-4">
+      <div class="cred">
+        <span class="cred-label">Qualification</span>
+        <span class="cred-value">Bachelor of Dental Surgery (BDS)</span>
+      </div>
+      <div class="cred">
+        <span class="cred-label">Specialisation</span>
+        <span class="cred-value">MDS — Oral Medicine & Radiology</span>
+      </div>
+      <div class="cred">
+        <span class="cred-label">Research</span>
+        <span class="cred-value">PhD Scholar — Maxillofacial Radiology</span>
+      </div>
+      <div class="cred">
+        <span class="cred-label">Coaching</span>
+        <span class="cred-value">Certified Life Coach · Founder, The Mind Alchemy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <div class="philosophy-inner">
+    <div class="philosophy-visual">
+      <div class="philosophy-img">
+        <div class="philosophy-portrait-fig"></div>
+        <div class="philosophy-portrait-head"></div>
+      </div>
+      <div class="philosophy-float-quote">"</div>
+      <div class="philosophy-overlay"></div>
+    </div>
+    <div class="philosophy-content">
+      <p class="eyebrow reveal" style="color:var(--g2);">My Philosophy</p>
+      <h2 class="philosophy-title reveal reveal-delay-1">
+        Science +<br>
+        <em>Awareness</em> +<br>
+        Practical Tools
+      </h2>
+      <p class="philosophy-quote-text reveal reveal-delay-2">
+        "Real transformation doesn't come from motivation — it comes from awareness, regulation, and conscious change."
+      </p>
+      <div class="pillars-list reveal reveal-delay-3">
+        <div class="pillar-row">
+          <span class="pillar-num">01</span>
+          <div class="pillar-info">
+            <p class="pillar-title">Science</p>
+            <p class="pillar-desc">Evidence-based neuroscience & subconscious mind principles</p>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-num">02</span>
+          <div class="pillar-info">
+            <p class="pillar-title">Awareness</p>
+            <p class="pillar-desc">Deep recognition of your patterns, beliefs, and emotional triggers</p>
+          </div>
+        </div>
+        <div class="pillar-row">
+          <span class="pillar-num">03</span>
+          <div class="pillar-info">
+            <p class="pillar-title">Practical Tools</p>
+            <p class="pillar-desc">Actionable daily practices — meditation, regulation & mindset work</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <p class="eyebrow reveal" style="color:var(--g2);">What I Offer</p>
+      <h2 class="section-title reveal reveal-delay-1" style="color:var(--white);">
+        Programs for <em>Your Mind</em>
+      </h2>
+    </div>
+    <p class="services-header-right reveal reveal-delay-2">
+      Each programme is tailored to where you are — and where you want to be.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="svc-num">01</span>
+      <div class="svc-line"></div>
+      <h3 class="svc-title">Understand Your Mind</h3>
+      <p class="svc-desc">Discover how your subconscious drives choices, patterns, and self-limiting beliefs. Build deep awareness of your inner world through neuroscience-backed insights.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="svc-num">02</span>
+      <div class="svc-line"></div>
+      <h3 class="svc-title">Regulate Your Emotions</h3>
+      <p class="svc-desc">Master powerful tools to manage emotional responses, reduce anxiety, and cultivate lasting inner calm. Emotional intelligence is the foundation of every breakthrough.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="svc-num">03</span>
+      <div class="svc-line"></div>
+      <h3 class="svc-title">Build Self-Belief</h3>
+      <p class="svc-desc">Reprogram your inner narrative and cultivate unshakeable confidence. Move from self-doubt to aligned, purposeful action with clarity and deep conviction.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="svc-num">04</span>
+      <div class="svc-line"></div>
+      <h3 class="svc-title">Manifestation Mastery</h3>
+      <p class="svc-desc">Manifestation is not magic — it is mindset. Learn the science-backed framework to align your thoughts, beliefs, and actions toward what you truly want.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <span class="svc-num">05</span>
+      <div class="svc-line"></div>
+      <h3 class="svc-title">Meditation & Inner Work</h3>
+      <p class="svc-desc">Access the deep stillness within through guided practices that rewire neural pathways and bring lasting peace, focus, and creative clarity to your life.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-5">
+      <span class="svc-num">06</span>
+      <div class="svc-line"></div>
+      <h3 class="svc-title">Conscious Life Design</h3>
+      <p class="svc-desc">Take full ownership of your story. Design your reality from awareness — not reaction — and step into an aligned, intentional way of living and being.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="journey-content">
+    <p class="eyebrow reveal">My Journey</p>
+    <h2 class="section-title reveal reveal-delay-1">The Questions That <em>Changed Everything</em></h2>
+    <p class="body-text reveal reveal-delay-2">
+      Somewhere between anatomy textbooks and clinical wards, I found myself asking deeper questions — ones that science alone couldn't answer.
+    </p>
+    <div class="journey-questions reveal reveal-delay-3">
+      <p class="journey-q">Why do some people move forward while others feel stuck?</p>
+      <p class="journey-q">Why do we know what to do, yet struggle to actually do it?</p>
+      <p class="journey-q">What is the gap between knowing and becoming?</p>
+    </div>
+    <p class="body-text reveal reveal-delay-4">
+      These questions led me to explore neuroscience, the subconscious mind, meditation, and manifestation — ultimately founding The Mind Alchemy, where science and awareness meet to create real, lasting change.
+    </p>
+    <a href="#connect" class="btn-gold reveal reveal-delay-5" style="margin-top:2.5rem;display:inline-block;"><span>Begin Your Transformation</span></a>
+  </div>
+  <div class="journey-visual">
+    <div class="journey-img">
+      <div class="journey-portrait-fig"></div>
+      <div class="journey-portrait-head"></div>
+    </div>
+    <div class="journey-overlay"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="voices">
+  <div class="testi-header">
+    <p class="eyebrow reveal" style="justify-content:center;">Transformation Stories</p>
+    <h2 class="section-title reveal reveal-delay-1">Words of Those Who <em>Chose to Change</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+      <p class="testi-text">Working with Dr. Noopur completely shifted how I see myself. For the first time, I understood why I kept self-sabotaging — and I finally had the tools to stop.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PR</div>
+        <div>
+          <p class="testi-name">Priya Rajan</p>
+          <p class="testi-role">Marketing Professional, Mumbai</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+      <p class="testi-text">I came in skeptical about manifestation, but Dr. Noopur grounded everything in neuroscience. My anxiety reduced significantly within just three weeks of practice.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <p class="testi-name">Aman Kapoor</p>
+          <p class="testi-role">Software Engineer, Bengaluru</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+      </div>
+      <p class="testi-text">The clarity I gained was extraordinary. I stopped reacting from fear and started responding from awareness. The meditation practices she taught me are life-changing.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SM</div>
+        <div>
+          <p class="testi-name">Sunita Mehta</p>
+          <p class="testi-role">Educator & Mother, Delhi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta" id="connect">
+  <div class="cta-content">
+    <p class="eyebrow reveal" style="color:var(--g2);">Begin Today</p>
+    <h2 class="cta-title reveal reveal-delay-1">
+      Ready to Meet<br>
+      <em>Your True Self?</em>
+    </h2>
+    <p class="cta-text reveal reveal-delay-2">
+      This is about becoming more aware, aligned, and in control. Take the first step toward a transformation that is grounded, lasting, and genuinely yours.
+    </p>
+    <div class="cta-promise reveal reveal-delay-3">
+      <div class="promise-item"><div class="promise-dot"></div>Science-backed coaching methods</div>
+      <div class="promise-item"><div class="promise-dot"></div>Personalised to your unique mind</div>
+      <div class="promise-item"><div class="promise-dot"></div>Practical tools you can use daily</div>
+      <div class="promise-item"><div class="promise-dot"></div>Compassionate, non-judgmental space</div>
+    </div>
+  </div>
+  <div class="cta-form-side">
+    <p class="form-title reveal">Request a Discovery Session</p>
+    <p class="form-sub reveal">Complimentary 30-minute consultation</p>
+    <div class="form-field reveal reveal-delay-1">
+      <input type="text" placeholder="Full Name">
+    </div>
+    <div class="form-field reveal reveal-delay-2">
+      <input type="email" placeholder="Email Address">
+    </div>
+    <div class="form-field reveal reveal-delay-3">
+      <input type="tel" placeholder="Phone Number">
+    </div>
+    <div class="form-field reveal reveal-delay-4">
+      <select>
+        <option value="" disabled selected style="color:rgba(255,255,255,0.25)">Area of Focus</option>
+        <option>Understanding My Mind</option>
+        <option>Emotional Regulation</option>
+        <option>Building Self-Belief</option>
+        <option>Manifestation Mastery</option>
+        <option>Meditation & Inner Work</option>
+        <option>Conscious Life Design</option>
+      </select>
+    </div>
+    <div class="form-submit-wrap reveal reveal-delay-5">
+      <button class="form-submit">Request Your Session</button>
+      <p class="form-note">Your information is kept private and secure</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#top" class="footer-logo">The Mind <span>Alchemy</span></a>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#voices">Voices</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Dr. Noopur Shrivastava · The Mind Alchemy</p>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animateRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.8)';ring.style.borderColor='rgba(184,150,90,0.8)';});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(184,150,90,0.5)';});
+});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Hero immediate reveal
+setTimeout(()=>{
+  document.querySelectorAll('.hero .reveal').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'),i*150+300);
+  });
+},100);
+</script>
+</body>
+</html>
